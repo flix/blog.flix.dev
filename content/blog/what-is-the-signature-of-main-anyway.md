@@ -8,22 +8,6 @@ authors = ["Magnus Madsen"]
 tags = ["effects", "language-design", "flix"]
 +++
 
-*How Flix's entry point went from an evaluated constant to `Unit \ IO`.*
-
-Every program starts somewhere. In Flix that place is `main`. Its signature has changed shape more than ten times since 2016, and each change records a decision about effects, purity or the JVM.
-
----
-
-### December 2016: a constant, not a function
-
-*`d59d5db06`, WIP lambda calculus*
-
-```flix
-def main: Expression = …
-```
-
-`main` had no parameter list. It was a plain constant that the runtime looked up by name and evaluated. In 2017, a commit titled *"Handle when no main function is provided"* made that lookup return `null` when no `main` existed.
-
 ### December 2018: main returns a value
 
 *`e8b44210a`, Concurrency (#692)*
