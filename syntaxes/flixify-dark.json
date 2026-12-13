@@ -145,6 +145,13 @@
 			}
 		},
 		{
+			"scope": "entity.name.type.effect",
+			"settings": {
+				"foreground": "#FF8C00",
+				"fontStyle": ""
+			}
+		},
+		{
 			"scope": "variable.parameter",
 			"settings": {
 				"foreground": "#C8C8C2",

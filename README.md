@@ -24,9 +24,15 @@ Zola writes the colours to `giallo.css` in the build output on every build, and
 tabi links it. Only the token colours come from the theme; the code block
 background is tabi's own.
 
-Types and effects are not coloured: the theme has no rule for the scope the
-grammar gives them. In VS Code it colours effects through the language server's
-semantic tokens, which Zola does not have.
+Types are not coloured: the theme has no rule for the scope the grammar gives
+them. In VS Code it colours effects through the language server's semantic
+tokens, which Zola does not have, so here effects are hardcoded instead. The
+vendored grammar has an `effects` rule listing effect names by hand, and the
+vendored theme colours its scope, `entity.name.type.effect`, orange. To colour
+another effect, add its name to that list.
+
+Neither addition is upstream, so `make update-grammar` and `make update-theme`
+remove them: check the diff and put them back before committing.
 
 ## Updating tabi
 
