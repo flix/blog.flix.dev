@@ -61,18 +61,18 @@ Flix expanded beyond a single `IO` effect to nine built-in primitive effects: `C
 ### March 2026: Effect Handlers and Default Handlers
 
 ```flix
-def main(): Unit \ Console = ...
+def main(): Unit \ {FileRead, Logger} = ...
 ```
 
-By then, Flix had user-defined effects and effect handlers. The Flix standard library was massively expanded with effects, including `Fs` (36 effects), `Net` (7), `Sys` (4), `Time` (2) and `Math` (2). Default handlers let the runtime handle library effects for you, so `main` can declare effects that aren't `IO`. The library additions of that month are full of signatures like `\ { Clock, Http, Logger, IO }`.
+Another major step was the arrival of user-defined effects, effect handlers, and default handlers. Alongside them, the standard library gained dozens of new effects across `Fs` (36), `Net` (7), `Sys` (4), `Time` (2), and `Math` (2). Default handlers let the runtime take care of library effects for you, so `main` no longer had to hide everything behind `IO`.
 
 ### June 2026: Unit, and Only Unit
 
 ```flix
-def main(): Unit \ { NonDet, IO } = ...
+def main(): Unit \ { Console, Clock } = ...
 ```
 
-`main` must now return `Unit`, which ends the `ToString` return type that began in 2022.
+Finally, the `ToString` return values from 2022 were retired: `main` must now return `Unit`. Want to print something? That is what the `Console` effect is for.
 
 ## The Final Form (For Real This Time)
 
