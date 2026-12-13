@@ -22,15 +22,18 @@ taxonomies = [
 style = "class"
 # The theme decides both the colours and -- since each span is classed by the
 # colour the theme gave it (`z-1`, `z-2`, ...), not by the grammar scope -- how
-# finely the code is split up. Two things are worth checking in a candidate,
-# because neither is visible from a screenshot of some other language: that no
-# scope the Flix grammar emits resolves back to the plain-text foreground, which
-# is how Dracula renders strings and Laserwave keywords -- unhighlighted, but only
-# for grammars that lean on that scope -- and that comments clear 3:1 against the
-# code background, which a fair number of the darker themes do not.
-theme = "rose-pine-moon"
-# The Flix grammar is not built in; `make` fetches it from flix/textmate.
+# finely the code is split up. Flixify Dark is Flix's own VS Code theme, loaded
+# from the vendored file below and selected by the `name` field inside it.
+#
+# It leaves types and effects in the plain-text foreground here: it has no rule
+# for `entity.name.type`, the scope the grammar gives capitalised names, and the
+# colours it gives effects, enums and type parameters in VS Code come from the
+# language server's semantic tokens, which Zola does not have.
+theme = "Flixify Dark"
+# Neither the Flix grammar nor the theme is built in; `make update-grammar` and
+# `make update-theme` fetch them from flix/textmate and flix/flixify-dark.
 extra_grammars = ["syntaxes/flix.tmLanguage.json"]
+extra_themes = ["syntaxes/flixify-dark.json"]
 
 [extra]
 skin = "red"

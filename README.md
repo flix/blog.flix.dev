@@ -17,11 +17,16 @@ It is vendored at `syntaxes/flix.tmLanguage.json` so that a clone builds with
 nothing but Zola. To pick up grammar changes, bump `GRAMMAR_COMMIT` in the
 `Makefile` and run `make update-grammar`.
 
-The colours come from the theme named in `[markdown.highlighting]`; Zola writes
-them to `giallo.css` in the build output on every build, and tabi links it.
+The colours come from [Flixify Dark](https://github.com/flix/flixify-dark),
+Flix's VS Code theme, vendored at `syntaxes/flixify-dark.json` and pinned the
+same way: bump `THEME_COMMIT` in the `Makefile` and run `make update-theme`.
+Zola writes the colours to `giallo.css` in the build output on every build, and
+tabi links it. Only the token colours come from the theme; the code block
+background is tabi's own.
 
-Changing the theme is a one-line edit. Only the token colours come from it; the
-code block background is tabi's own.
+Types and effects are not coloured: the theme has no rule for the scope the
+grammar gives them. In VS Code it colours effects through the language server's
+semantic tokens, which Zola does not have.
 
 ## Updating tabi
 
