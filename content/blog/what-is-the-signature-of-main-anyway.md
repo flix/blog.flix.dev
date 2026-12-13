@@ -1,6 +1,6 @@
 +++
-title = "What Is the Signature of Main Anyway?"
-description = "A look at how the signature of main has evolved over the years."
+title = "What Is the Signature of main, Anyway?"
+description = "A look at how the signature of main in Flix has evolved over the years."
 date = 2026-12-12
 authors = ["Magnus Madsen"]
 
@@ -97,6 +97,9 @@ def main(): Unit \ { Console, Env, Exit } =
         case name :: _ => Console.println("Hello ${name}!")
     }
 ```
+
+An added benefit is that with `Console`, `Env` and `Exit` all being effects that
+can be handled mocking and testing becomes trivial. 
 
 **I believe `main` has finally found its right form: in an effect-oriented language, arguments and exit codes are effects, not parameters and return values.**
 
