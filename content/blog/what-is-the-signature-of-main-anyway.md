@@ -48,31 +48,23 @@ The `Array[String]` parameter was removed. Command-line arguments now come from 
 def main(): Unit \ IO
 ```
 
-The big effect-syntax rename replaced `& Impure` with `\ IO`. This is the signature most Flix programmers know today.
+`Impure` was renamed to the shorter `IO`. The effect separator changed from `&` to `\`. This is the signature most Flix programmers know today.
 
-### December 2024: richer effect rows
+### December 2024: richer built-in primitive effects
 
 ```flix
 def main(): Unit \ {Chan, NonDet, IO}
 ```
 
-`main` started declaring what it actually does. `Sys`, `Net` and `Exec` soon showed up in effect rows too.
+By then, Flix had nine primitive built-in effects (which cannot be handled): `Chan`, `Env`, `Exec`, `FsRead`, `FsWrite`, `IO`, `Net`, `NonDet` and `Sys`. The signature of `main` now showed what it can do.
 
-### June 2025: the `+` spelling
-
-```flix
-def main(): Unit \ IO + Sys + Net
-```
-
-A union spelling of effect rows appears in some examples, but braces are still the usual form.
-
-### March 2026: default handlers
+### March 2026: effect handlers and default handlers
 
 ```flix
 def main(): Unit \ Console
 ```
 
-Default handlers let the runtime handle library effects for you, so `main` can declare effects that aren't `IO`. The library additions of that month are full of signatures like `\ { Clock, Http, Logger, IO }`.
+By then, Flix had user-defined effects and effect handlers. The Flix standard library was massively expanded with effects, including `Fs` (36 effects), `Net` (7), `Sys` (4), `Time` (2) and `Math` (2). Default handlers let the runtime handle library effects for you, so `main` can declare effects that aren't `IO`. The library additions of that month are full of signatures like `\ { Clock, Http, Logger, IO }`.
 
 ### June 2026: Unit, and only Unit
 
@@ -80,8 +72,7 @@ Default handlers let the runtime handle library effects for you, so `main` can d
 pub def main(): Unit \ { NonDet, IO }
 ```
 
-`main` must now return `Unit`, which ends the exit-code return that began in 2021. This is the current rule.
-
+`main` must now return `Unit`, which ends the exit-code return that began in 2021.
 ---
 
 ## What the history shows
