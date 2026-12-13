@@ -8,13 +8,15 @@ authors = ["Magnus Madsen"]
 tags = ["effects", "language-design", "flix"]
 +++
 
-### December 2018: main returns a value
+In this blog post, we take a look at how the signature of `main` has changed, and how those changes illustrate the evolution of the Flix programming language.
+
+### Before the Dawn of Time
 
 ```flix
 def main(): Int = …
 ```
 
-`main` got a parameter list and could return almost anything (`Int`, `Str`, `List[Int]`, `Option[Int]`), and the result was printed. It acted like a REPL for showing what a program computes.
+`main` took no formal parameters and could return a value of almost any type that could be printed (as the REPL would print it). Since Flix did not yet have traits (type classes), the set of types that could be returned was ad hoc.
 
 ### February 2020: the first effect, written with `@`
 
