@@ -44,13 +44,11 @@ That didn't last long. Just over a year later, both the `Array[String]` argument
 
 ### August 2022: Impure Becomes IO
 
-TODO: Fun sentence/Pun that Impure is unclean and that its long to write.
-
 ```flix
 def main(): Unit \ IO = ...
 ```
 
-`Impure` was renamed to the shorter `IO`. The effect separator changed from `&` to `\`. This is the signature most Flix programmers know today.
+Aside from sounding vaguely unclean, `Impure` was simply too long to type over and over, so it was renamed to the shorter `IO`. The effect separator also changed from `&` to `\`. That choice later sparked a friendly skirmish with our colleagues working on [Effekt](https://effekt-lang.org/) over whether [`\` or `/`](https://github.com/effekt-lang/effekt/issues/182) is the superior slash.
 
 ### December 2024: Richer Primitive Effects
 
