@@ -130,7 +130,7 @@ def main(): Unit \ { Console, Env, Exit } =
 ```
 
 As an added bonus, because `Console`, `Env`, and `Exit` are all effects that can
-be handled, hence mocking and testing `main` become trivial.
+be handled, mocking and testing `main` become trivial.
 
 > **We believe `main` has finally found its right form: in an effect-oriented
 > language, `main` can use any effects with default handlers, and arguments and
