@@ -1,11 +1,3 @@
 table {
     text-align: left;
 }
-
-// tabi paints highlighted code blocks in its own `--codeblock-bg`, with a
-// selector giallo.css cannot outrank. Give the background back to the
-// highlighting theme: this is rose-pine-moon's, and has to be changed together
-// with `theme` in config.toml.
-pre.z-code {
-    background-color: #232136;
-}
