@@ -26,7 +26,7 @@ def main(): String & Impure
 
 Flix gained a simple polymorphic type and effect system. A function could be either `Pure` or `Impure` (i.e. it may have any effect), and `main` was always impure. The syntax `&` is used to separate the type part from the effect part.
 
-### January 2021: A traditional main
+### January 2021: A traditional main with arguments and exit code
 
 ```flix
 def main(args: Array[String]): Int32 & Impure
@@ -34,21 +34,13 @@ def main(args: Array[String]): Int32 & Impure
 
 `main` gained a shape familiar to most programmers: it took an array of program arguments and returned an `Int32`, which was used as the exit code.
 
-### April 2022: the array goes away
+### April 2022: the array disappears again
 
 ```flix
 def main(): Int32 & Impure
 ```
 
-The `Array[String]` parameter was removed. Command-line arguments now come from `Env.getArgs()`.
-
-### April 2022: returning Unit
-
-```flix
-def main(): Unit & Impure
-```
-
-Four days later, the examples moved to a `Unit` return. `Int32` exit codes were still accepted, and they stayed accepted for several more years.
+The `Array[String]` parameter was removed. Command-line arguments now come from the `Impure` function `Env.getArgs()`, making them available everywhere in the program without threading them through.
 
 ### August 2022: `\ IO`
 
