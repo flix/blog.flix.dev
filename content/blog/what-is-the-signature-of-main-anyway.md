@@ -13,15 +13,15 @@ You probably wouldn't think the signature of `main` says much about a programmin
 ### Before the Dawn of Time
 
 ```flix
-def main(): String = …
+def main(): String = ...
 ```
 
-`main` took no formal parameters and could return a value of almost any type that could be printed (as the REPL would print it). Since Flix did not yet have traits (type classes), the set of types that could be returned was rather ad hoc.
+In the earliest days of Flix, `main` took no arguments and could return almost any printable value (much like a REPL). Since Flix did not yet have traits (type classes), what counted as "printable" was anyone's guess.
 
 ### February 2020: Polymorphic Purity
 
 ```flix
-def main(): String & Impure
+def main(): String & Impure = ...
 ```
 
 Flix gained a simple polymorphic type and effect system. A function could be either `Pure` or `Impure` (i.e. it may have any effect), and `main` was always impure. The syntax `&` is used to separate the type part from the effect part.
@@ -29,7 +29,7 @@ Flix gained a simple polymorphic type and effect system. A function could be eit
 ### January 2021: Arguments and Exit Codes
 
 ```flix
-def main(args: Array[String]): Int32 & Impure
+def main(args: Array[String]): Int32 & Impure = ...
 ```
 
 `main` gained a shape familiar to most programmers: it took an array of program arguments and returned an `Int32`, which was used as the exit code.
@@ -37,17 +37,17 @@ def main(args: Array[String]): Int32 & Impure
 ### April 2022: The Arguments Disappear Again
 
 ```flix
-def main(): Unit & Impure
+def main(): Unit & Impure = ...
 ```
 
-The `Array[String]` parameter was removed, and so was the exit code. Command-line arguments now come from the `Impure` function `Env.getArgs()`, making them available everywhere in the program without threading them through. `main` could now return `Unit` or any type with a `ToString` instance, in which case the result was printed.
+The `Array[String]` argument was removed, and so was the exit code. Command-line arguments now come from the `Impure` function `Env.getArgs()`, making them available everywhere in the program without threading them through. `main` could now return `Unit` or any type with a `ToString` instance, in which case the result was printed.
 
 ### August 2022: Impure Becomes IO
 
 TODO: Fun sentence/Pun that Impure is unclean and that its long to write.
 
 ```flix
-def main(): Unit \ IO
+def main(): Unit \ IO = ...
 ```
 
 `Impure` was renamed to the shorter `IO`. The effect separator changed from `&` to `\`. This is the signature most Flix programmers know today.
@@ -55,7 +55,7 @@ def main(): Unit \ IO
 ### December 2024: Richer Primitive Effects
 
 ```flix
-def main(): Unit \ {Chan, NonDet, IO}
+def main(): Unit \ {Chan, NonDet, IO} = ...
 ```
 
 By then, Flix had nine primitive built-in effects (which cannot be handled): `Chan`, `Env`, `Exec`, `FsRead`, `FsWrite`, `IO`, `Net`, `NonDet` and `Sys`. The signature of `main` now showed what it can do.
@@ -63,7 +63,7 @@ By then, Flix had nine primitive built-in effects (which cannot be handled): `Ch
 ### March 2026: Effect Handlers and Default Handlers
 
 ```flix
-def main(): Unit \ Console
+def main(): Unit \ Console = ...
 ```
 
 By then, Flix had user-defined effects and effect handlers. The Flix standard library was massively expanded with effects, including `Fs` (36 effects), `Net` (7), `Sys` (4), `Time` (2) and `Math` (2). Default handlers let the runtime handle library effects for you, so `main` can declare effects that aren't `IO`. The library additions of that month are full of signatures like `\ { Clock, Http, Logger, IO }`.
@@ -71,7 +71,7 @@ By then, Flix had user-defined effects and effect handlers. The Flix standard li
 ### June 2026: Unit, and Only Unit
 
 ```flix
-def main(): Unit \ { NonDet, IO }
+def main(): Unit \ { NonDet, IO } = ...
 ```
 
 `main` must now return `Unit`, which ends the `ToString` return type that began in 2022.
@@ -87,7 +87,7 @@ def main(): Unit \ { ... }
 where `...` are the effects it uses and that have default handlers. For example:
 
 ```flix
-def main(): Unit \ { Console, Clock, FileRead, Http }
+def main(): Unit \ { Console, Clock, FileRead, Http } = ...
 ```
 
 Access to the command-line arguments is through the `Env` effect, and we can exit with an exit code using the `Exit` effect:
