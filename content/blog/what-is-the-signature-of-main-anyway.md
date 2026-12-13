@@ -5,7 +5,7 @@ date = 2026-12-12
 authors = ["Magnus Madsen"]
 
 [taxonomies]
-tags = ["effects", "language-design", "flix"]
+tags = ["main", "effects", "language-design", "flix"]
 +++
 
 You probably wouldn't think the signature of `main` says much about a programming language. Yet in Flix, it tells the story of how the language evolved.
@@ -24,7 +24,7 @@ In the earliest days of Flix, `main` took no arguments and could return almost a
 def main(): String & Impure = ...
 ```
 
-Flix gained a simple [polymorphic type and effect system](https://dl.acm.org/doi/10.1145/3428222). Every function was either `Pure` or `Impure` (meaning it could perform any effect), and `main` was typically `Impure`. The `&` symbol separated the return type from the effect.
+A major step was when Flix gained a simple [polymorphic type and effect system](https://dl.acm.org/doi/10.1145/3428222). Every function was either `Pure` or `Impure` (meaning it could perform any effect), and `main` was typically `Impure`. The `&` symbol separated the return type from the effect.
 
 ### January 2021: Arguments and Exit Codes
 
@@ -32,7 +32,7 @@ Flix gained a simple [polymorphic type and effect system](https://dl.acm.org/doi
 def main(args: Array[String]): Int32 & Impure = ...
 ```
 
-`main` gained a shape familiar to most programmers: it took an array of program arguments and returned an `Int32`, which was used as the exit code.
+Next, `main` took on a shape familiar to most programmers: it accepted an array of command-line arguments as input and returned an `Int32` exit code as output.
 
 ### April 2022: The Arguments Disappear Again
 
@@ -40,7 +40,7 @@ def main(args: Array[String]): Int32 & Impure = ...
 def main(): Unit & Impure = ...
 ```
 
-The `Array[String]` argument was removed, and so was the exit code. Command-line arguments now come from the `Impure` function `Env.getArgs()`, making them available everywhere in the program without threading them through. `main` could now return `Unit` or any type with a `ToString` instance, in which case the result was printed.
+That didn't last long. Just over a year later, both the `Array[String]` argument and the exit code were gone again. Command-line arguments instead came from the `Impure` function `Env.getArgs()`, making them available anywhere without threading them through the program. And `main` could return `Unit` or any type with a `ToString` instance—printing the result if it wasn't `Unit`.
 
 ### August 2022: Impure Becomes IO
 
