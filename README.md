@@ -24,15 +24,28 @@ Zola writes the colours to `giallo.css` in the build output on every build, and
 tabi links it. Only the token colours come from the theme; the code block
 background is tabi's own.
 
-Types are not coloured: the theme has no rule for the scope the grammar gives
-them. In VS Code it colours effects through the language server's semantic
-tokens, which Zola does not have, so here effects are hardcoded instead. The
-vendored grammar has an `effects` rule listing effect names by hand, and the
-vendored theme colours its scope, `entity.name.type.effect`, orange. To colour
-another effect, add its name to that list.
+In VS Code the theme colours types and effects through the language server's
+semantic tokens, which Zola does not have, so here both are hardcoded instead,
+through local changes to the two vendored files:
 
-Neither addition is upstream, so `make update-grammar` and `make update-theme`
-remove them: check the diff and put them back before committing.
+- **Types are cyan.** The vendored grammar has a `known_types` rule listing type
+  names by hand, scoped `support.type`, which the theme colours as it comes.
+- **Effects are orange.** The vendored grammar has an `effects` rule listing
+  effect names by hand, and the vendored theme has a rule colouring its scope,
+  `entity.name.type.effect`, orange.
+
+To colour another type or effect, add its name to the list; until then it stays
+plain, like every other capitalised name.
+
+The vendored grammar also colours two things less than upstream does:
+
+- **Enum cases are plain.** The `constant.language` rules for `Nil`, `Some`,
+  `None`, `Ok`, `Err` and the comparisons are removed, so they are not magenta.
+- **Qualified calls are plain.** The rule matching `Env.getArgs` no longer
+  scopes the module or the function, so neither side of the dot is coloured.
+
+None of this is upstream, so `make update-grammar` and `make update-theme`
+undo it: check the diff and make the changes again before committing.
 
 ## Updating tabi
 
