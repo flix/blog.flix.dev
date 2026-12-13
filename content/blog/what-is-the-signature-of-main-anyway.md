@@ -53,7 +53,7 @@ Aside from sounding vaguely unclean, `Impure` was simply too long to type over a
 ### December 2024: Richer Primitive Effects
 
 ```flix
-def main(): Unit \ {Exec, FsWrite, Net} = ...
+def main(): Unit \ { Exec, FsWrite, Net } = ...
 ```
 
 Flix expanded beyond a single `IO` effect to nine built-in primitive effects: `Chan`, `Env`, `Exec`, `FsRead`, `FsWrite`, `IO`, `Net`, `NonDet`, and `Sys`. The signature of `main` now said something, if still imprecisely, about what the program could do.
@@ -61,7 +61,7 @@ Flix expanded beyond a single `IO` effect to nine built-in primitive effects: `C
 ### March 2026: Effect Handlers and Default Handlers
 
 ```flix
-def main(): Unit \ {FileRead, Logger} = ...
+def main(): Unit \ { FileRead, Logger } = ...
 ```
 
 Another major step was the arrival of user-defined effects, effect handlers, and default handlers. Alongside them, the standard library gained dozens of new effects across `Fs` (36), `Net` (7), `Sys` (4), `Time` (2), and `Math` (2). Default handlers let the runtime take care of library effects for you, so `main` no longer had to hide everything behind `IO`.
@@ -76,19 +76,19 @@ Finally, the `ToString` return values from 2022 were retired: `main` must now re
 
 ## The Final Form (For Real This Time)
 
-Today `main` has the signature:
+Today (and hopefully for the rest of eternity), `main` has the signature:
 
 ```flix
 def main(): Unit \ { ... }
 ```
 
-where `...` are the effects it uses and that have default handlers. For example:
+where `...` are the effects it uses, provided they have default handlers. For example:
 
 ```flix
 def main(): Unit \ { Console, Clock, FileRead, Http } = ...
 ```
 
-Access to the command-line arguments is through the `Env` effect, and we can exit with an exit code using the `Exit` effect:
+Command-line arguments come from the `Env` effect, and exiting with a status code uses the `Exit` effect:
 
 ```flix
 def main(): Unit \ { Console, Env, Exit } =
@@ -98,8 +98,7 @@ def main(): Unit \ { Console, Env, Exit } =
     }
 ```
 
-An added benefit is that with `Console`, `Env` and `Exit` all being effects that
-can be handled mocking and testing becomes trivial. 
+As an added bonus, because `Console`, `Env`, and `Exit` are all effects that can be handled, mocking and testing `main` become trivial.
 
 **I believe `main` has finally found its right form: in an effect-oriented language, arguments and exit codes are effects, not parameters and return values.**
 
