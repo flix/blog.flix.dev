@@ -161,7 +161,7 @@ After about seven minutes of `Clauding...`, which involves reading both the Flix
 API reference and documentation, including `Random.html` (which looks
 promising), Claude reports back with the full plan (which I have abbreviated):
 
-```flix
+```
  1. Data Type Definitions 
  ...
  type alias GameState = { board = Board, size = Int32, currentPlayer = Player, moveCount = Int32 }

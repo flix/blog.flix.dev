@@ -25,19 +25,28 @@ style = "class"
 # finely the code is split up. Flixify Dark is Flix's own VS Code theme, loaded
 # from the vendored file below and selected by the `name` field inside it.
 #
-# It leaves types in the plain-text foreground here: it has no rule for
-# `entity.name.type`, the scope the grammar gives capitalised names, and the
-# colours it gives effects, enums and type parameters in VS Code come from the
-# language server's semantic tokens, which Zola does not have.
+# As it comes, it leaves types and effects in the plain-text foreground here: it
+# has no rule for `entity.name.type`, the scope the grammar gives capitalised
+# names, and the colours it gives types, effects and enums in VS Code come from
+# the language server's semantic tokens, which Zola does not have.
 #
-# Effects are orange all the same, because both vendored files carry a local
-# addition: the grammar scopes a fixed list of effect names -- the ones the posts
-# use -- as `entity.name.type.effect`, and the theme gives that scope the colour
-# of its `effect` semantic token. An effect missing from the list stays plain.
+# Local changes to the two vendored files stand in for those tokens, by
+# hardcoding names in the grammar -- the ones the posts use:
+#
+# - Types are cyan: a fixed list of type names is scoped `support.type`, which
+#   the theme colours as it comes.
+# - Effects are orange: a fixed list of effect names is scoped
+#   `entity.name.type.effect`, and the theme has a local rule giving that scope
+#   the colour of its `effect` semantic token.
+#
+# A type or effect missing from its list stays plain, like every other
+# capitalised name. The grammar is also made to colour less than it does
+# upstream: enum cases such as `Nil`, `Some` and `Ok` are not magenta constants,
+# and a qualified call such as `Env.getArgs` is plain on both sides of the dot.
 theme = "Flixify Dark"
 # Neither the Flix grammar nor the theme is built in; `make update-grammar` and
 # `make update-theme` fetch them from flix/textmate and flix/flixify-dark, and
-# in doing so drop the effect additions, which then have to be put back.
+# in doing so undo the local changes, which then have to be made again.
 extra_grammars = ["syntaxes/flix.tmLanguage.json"]
 extra_themes = ["syntaxes/flixify-dark.json"]
 
