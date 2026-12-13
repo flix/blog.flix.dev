@@ -48,11 +48,11 @@ of command-line arguments as input and returned an `Int32` exit code as output.
 def main(): Unit & Impure = ...
 ```
 
-That didn't last long. Just over a year later, both the `Array[String]` argument
-and the exit code were gone again. Command-line arguments instead came from the
-`Impure` function `Env.getArgs()`, making them available anywhere without
-threading them through the program. And `main` could return `Unit` or any type
-with a `ToString` instance—printing the result if it wasn't `Unit`.
+But that didn't last long. Just over a year later, both the `Array[String]`
+argument and the exit code were gone again. Command-line arguments instead came
+from the `Impure` function `Env.getArgs()`, making them available anywhere
+without threading them through the program. And `main` could return `Unit` or
+any type with a `ToString` instance—printing the result if it wasn't `Unit`.
 
 ### August 2022: Impure Becomes IO
 
