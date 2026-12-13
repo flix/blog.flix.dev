@@ -26,13 +26,13 @@ def main(): String & Impure
 
 Flix gained a simple polymorphic type and effect system. A function could be either `Pure` or `Impure` (i.e. it may have any effect), and `main` was always impure. The syntax `&` is used to separate the type part from the effect part.
 
-### January 2021: A JVM-style main
+### January 2021: A traditional main
 
 ```flix
-def main(_args: Array[String]): Int32 & Impure
+def main(args: Array[String]): Int32 & Impure
 ```
 
-`main` got a fixed shape that a Java programmer would recognise: it took the arguments as an array and returned an exit code. Most programs named the parameter `_args` and never used it.
+`main` gained a shape familiar to most programmers: it took an array of program arguments and returned an `Int32`, which was used as the exit code.
 
 ### April 2022: the array goes away
 
