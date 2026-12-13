@@ -3,8 +3,11 @@
 ## Installation Instructions
 
 1. Install `zola`
-2. `git clone git@github.com:flix/blog.flix.dev.git`
+2. `git clone --recurse-submodules git@github.com:flix/blog.flix.dev.git`
 3. `zola serve`
+
+The theme is a git submodule. In a clone made without `--recurse-submodules`,
+or one that predates the submodule, run `git submodule update --init` first.
 
 ## Syntax highlighting
 
@@ -22,8 +25,15 @@ code block background is tabi's own.
 
 ## Updating tabi
 
-`themes/tabi` is a plain copy of [welpo/tabi](https://github.com/welpo/tabi) --
-currently v5.0.0 -- without its `.github`, `.githooks` and `content`
-directories; it is not a submodule. To update, replace the directory with the
-same export of a newer tag. The theme is used as it comes, but it has to match
-the Zola version: tabi 5 needs Zola 0.23.6 or later.
+`themes/tabi` is a git submodule of [welpo/tabi](https://github.com/welpo/tabi),
+pinned to a release tag -- currently v5.0.0. To update, check out a newer tag
+inside it and commit the new pointer:
+
+```
+git -C themes/tabi fetch --tags
+git -C themes/tabi checkout <tag>
+git add themes/tabi
+```
+
+The theme is used as it comes, but it has to match the Zola version: tabi 5
+needs Zola 0.23.6 or later.
