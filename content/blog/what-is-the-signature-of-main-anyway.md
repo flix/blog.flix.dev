@@ -8,7 +8,7 @@ authors = ["Magnus Madsen"]
 tags = ["effects", "language-design", "flix"]
 +++
 
-In this blog post, we take a look at how the signature of `main` has changed, and how those changes illustrate the evolution of the Flix programming language.
+You probably wouldn't think the signature of `main` says much about a programming language. Yet in Flix, it tells the story of how the language evolved.
 
 ### Before the Dawn of Time
 
@@ -18,7 +18,7 @@ def main(): String = …
 
 `main` took no formal parameters and could return a value of almost any type that could be printed (as the REPL would print it). Since Flix did not yet have traits (type classes), the set of types that could be returned was rather ad hoc.
 
-### February 2020: Flix gains a simple polymorphic purity system
+### February 2020: Polymorphic Purity
 
 ```flix
 def main(): String & Impure
@@ -26,7 +26,7 @@ def main(): String & Impure
 
 Flix gained a simple polymorphic type and effect system. A function could be either `Pure` or `Impure` (i.e. it may have any effect), and `main` was always impure. The syntax `&` is used to separate the type part from the effect part.
 
-### January 2021: A traditional main with arguments and exit code
+### January 2021: Arguments and Exit Codes
 
 ```flix
 def main(args: Array[String]): Int32 & Impure
@@ -34,15 +34,17 @@ def main(args: Array[String]): Int32 & Impure
 
 `main` gained a shape familiar to most programmers: it took an array of program arguments and returned an `Int32`, which was used as the exit code.
 
-### April 2022: the array disappears again
+### April 2022: The Arguments Disappear Again
 
 ```flix
-def main(): Int32 & Impure
+def main(): Unit & Impure
 ```
 
-The `Array[String]` parameter was removed. Command-line arguments now come from the `Impure` function `Env.getArgs()`, making them available everywhere in the program without threading them through.
+The `Array[String]` parameter was removed, and so was the exit code. Command-line arguments now come from the `Impure` function `Env.getArgs()`, making them available everywhere in the program without threading them through. `main` could now return `Unit` or any type with a `ToString` instance, in which case the result was printed.
 
-### August 2022: `\ IO`
+### August 2022: Impure Becomes IO
+
+TODO: Fun sentence/Pun that Impure is unclean and that its long to write.
 
 ```flix
 def main(): Unit \ IO
@@ -50,7 +52,7 @@ def main(): Unit \ IO
 
 `Impure` was renamed to the shorter `IO`. The effect separator changed from `&` to `\`. This is the signature most Flix programmers know today.
 
-### December 2024: richer built-in primitive effects
+### December 2024: Richer Primitive Effects
 
 ```flix
 def main(): Unit \ {Chan, NonDet, IO}
@@ -58,7 +60,7 @@ def main(): Unit \ {Chan, NonDet, IO}
 
 By then, Flix had nine primitive built-in effects (which cannot be handled): `Chan`, `Env`, `Exec`, `FsRead`, `FsWrite`, `IO`, `Net`, `NonDet` and `Sys`. The signature of `main` now showed what it can do.
 
-### March 2026: effect handlers and default handlers
+### March 2026: Effect Handlers and Default Handlers
 
 ```flix
 def main(): Unit \ Console
@@ -66,13 +68,13 @@ def main(): Unit \ Console
 
 By then, Flix had user-defined effects and effect handlers. The Flix standard library was massively expanded with effects, including `Fs` (36 effects), `Net` (7), `Sys` (4), `Time` (2) and `Math` (2). Default handlers let the runtime handle library effects for you, so `main` can declare effects that aren't `IO`. The library additions of that month are full of signatures like `\ { Clock, Http, Logger, IO }`.
 
-### June 2026: Unit, and only Unit
+### June 2026: Unit, and Only Unit
 
 ```flix
 def main(): Unit \ { NonDet, IO }
 ```
 
-`main` must now return `Unit`, which ends the exit-code return that began in 2021.
+`main` must now return `Unit`, which ends the `ToString` return type that began in 2022.
 
 ## The Final Form
 
