@@ -13,28 +13,20 @@ In this blog post, we take a look at how the signature of `main` has changed, an
 ### Before the Dawn of Time
 
 ```flix
-def main(): Int = …
+def main(): String = …
 ```
 
-`main` took no formal parameters and could return a value of almost any type that could be printed (as the REPL would print it). Since Flix did not yet have traits (type classes), the set of types that could be returned was ad hoc.
+`main` took no formal parameters and could return a value of almost any type that could be printed (as the REPL would print it). Since Flix did not yet have traits (type classes), the set of types that could be returned was rather ad hoc.
 
-### February 2020: the first effect, written with `@`
+### February 2020: Flix gains a simple polymorphic purity system
 
 ```flix
-def main(): Int @ Impure
+def main(): String & Impure
 ```
 
-For the first time, `main` admitted to doing something impure. This syntax lasted only 13 days.
+Flix gained a simple polymorphic type and effect system. A function could be either `Pure` or `Impure` (i.e. it may have any effect), and `main` was always impure. The syntax `&` is used to separate the type part from the effect part.
 
-### February 2020: `@` becomes `&`
-
-```flix
-def main(): Int & Impure
-```
-
-Polymorphic effects arrived and brought `&` with them. `& Impure` stayed for over two years.
-
-### January 2021: the JVM-style main
+### January 2021: A JVM-style main
 
 ```flix
 def main(_args: Array[String]): Int32 & Impure
