@@ -76,7 +76,7 @@ def main(): Unit \ { NonDet, IO }
 
 `main` must now return `Unit`, which ends the `ToString` return type that began in 2022.
 
-## The Final Form
+## The Final Form (For Real This Time)
 
 Today `main` has the signature:
 
