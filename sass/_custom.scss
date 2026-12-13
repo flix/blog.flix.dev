@@ -1,3 +1,27 @@
 table {
     text-align: left;
 }
+
+// Code blocks have no header. tabi draws a bar across the top of each one,
+// naming its language, and pads the block to make room for it; both go, leaving
+// the top with the padding the other three sides have.
+pre {
+    padding-block-start: 1rem;
+
+    code::before {
+        content: none;
+    }
+}
+
+// The copy button sat in that bar, in a colour picked to show against it. It
+// now sits on the code block's own background, so it takes the code's colour,
+// dimmed until it is pointed at.
+.copy-code {
+    opacity: 0.5;
+    background-color: currentColor;
+    color: inherit;
+
+    &:hover {
+        opacity: 1;
+    }
+}
