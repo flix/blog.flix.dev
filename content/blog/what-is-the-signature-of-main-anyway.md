@@ -1,7 +1,7 @@
 +++
 title = "What Is the Signature of main, Anyway?"
 description = "A look at how the signature of main in Flix has evolved over the years."
-date = 2026-12-12
+date = 2026-12-13
 authors = ["Magnus Madsen"]
 
 [taxonomies]
@@ -28,8 +28,8 @@ classes), what counted as "printable" was anyone's guess.
 def main(): String & Impure = ...
 ```
 
-A major step was when Flix gained a simple [polymorphic type and effect
-system](https://dl.acm.org/doi/10.1145/3428222). Every function was either
+A major step forward was when Flix gained a simple [polymorphic type and effect
+system](https://dl.acm.org/doi/10.1145/3428222). Every function became either
 `Pure` or `Impure` (meaning it could perform any effect), and `main` was
 typically `Impure`. The `&` symbol separated the return type from the effect.
 
