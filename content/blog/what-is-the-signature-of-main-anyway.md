@@ -69,12 +69,34 @@ By then, Flix had user-defined effects and effect handlers. The Flix standard li
 ### June 2026: Unit, and only Unit
 
 ```flix
-pub def main(): Unit \ { NonDet, IO }
+def main(): Unit \ { NonDet, IO }
 ```
 
 `main` must now return `Unit`, which ends the exit-code return that began in 2021.
----
 
-## What the history shows
+## The Final Form
 
-Over ten years, `main` moved from a value you evaluate to an action you run. Its effects went from hidden, to `@ Impure`, to `& Impure`, to `\ IO`, to precise effect rows. The Java habits are gone: arguments come from `Env.getArgs()`, and `main` returns `Unit`.
+Today `main` has the signature:
+
+```flix
+def main(): Unit \ { ... }
+```
+
+where `...` are the effects it uses and that have default handlers. For example:
+
+```flix
+def main(): Unit \ { Console, Clock, FileRead, Http }
+```
+
+Access to the command-line arguments is through the `Env` effect, and we can exit with an exit code using the `Exit` effect:
+
+```flix
+def main(): Unit \ { Console, Env, Exit } =
+    match Env.getArgs() {
+        case Nil       => Exit.exit(1)
+        case name :: _ => Console.println("Hello ${name}!")
+    }
+```
+
+**I believe `main` has finally found its right form: in an effect-oriented language, arguments and exit codes are effects, not parameters and return values.**
+
