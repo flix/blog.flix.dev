@@ -17,8 +17,8 @@ nothing but Zola. To pick up grammar changes, bump `GRAMMAR_COMMIT` in the
 The colours come from the theme named in `[markdown.highlighting]`; Zola writes
 them to `giallo.css` in the build output on every build, and tabi links it.
 
-Changing the theme is a one-line edit, plus the code block background in
-`sass/_custom.scss`, which repeats the theme's own.
+Changing the theme is a one-line edit. Only the token colours come from it; the
+code block background is tabi's own.
 
 ## Updating tabi
 

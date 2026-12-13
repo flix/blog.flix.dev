@@ -17,8 +17,8 @@ taxonomies = [
 # Emit `z-*` classes rather than inline styles, so the colours live in the
 # `giallo.css` Zola generates into the build output from the theme below and the
 # markup stays free of inline styles should CSP ever be turned on. tabi links
-# that stylesheet itself, ahead of main.css, and paints the code block background
-# in its own colour instead; sass/_custom.scss hands it back to the theme below.
+# that stylesheet itself, ahead of main.css, and takes only the token colours
+# from it: the code block background is tabi's own `--codeblock-bg`.
 style = "class"
 # The theme decides both the colours and -- since each span is classed by the
 # colour the theme gave it (`z-1`, `z-2`, ...), not by the grammar scope -- how
