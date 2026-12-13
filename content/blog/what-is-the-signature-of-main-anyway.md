@@ -24,7 +24,7 @@ In the earliest days of Flix, `main` took no arguments and could return almost a
 def main(): String & Impure = ...
 ```
 
-Flix gained a simple polymorphic type and effect system. A function could be either `Pure` or `Impure` (i.e. it may have any effect), and `main` was always impure. The syntax `&` is used to separate the type part from the effect part.
+Flix gained a simple [polymorphic type and effect system](https://dl.acm.org/doi/10.1145/3428222). Every function was either `Pure` or `Impure` (meaning it could perform any effect), and `main` was typically `Impure`. The `&` symbol separated the return type from the effect.
 
 ### January 2021: Arguments and Exit Codes
 
