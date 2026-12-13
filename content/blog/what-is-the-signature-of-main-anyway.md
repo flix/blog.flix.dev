@@ -53,10 +53,10 @@ Aside from sounding vaguely unclean, `Impure` was simply too long to type over a
 ### December 2024: Richer Primitive Effects
 
 ```flix
-def main(): Unit \ {Chan, NonDet, IO} = ...
+def main(): Unit \ {Exec, FsWrite, Net} = ...
 ```
 
-By then, Flix had nine primitive built-in effects (which cannot be handled): `Chan`, `Env`, `Exec`, `FsRead`, `FsWrite`, `IO`, `Net`, `NonDet` and `Sys`. The signature of `main` now showed what it can do.
+Flix expanded beyond a single `IO` effect to nine built-in primitive effects: `Chan`, `Env`, `Exec`, `FsRead`, `FsWrite`, `IO`, `Net`, `NonDet`, and `Sys`. The signature of `main` now said something, if still imprecisely, about what the program could do.
 
 ### March 2026: Effect Handlers and Default Handlers
 
