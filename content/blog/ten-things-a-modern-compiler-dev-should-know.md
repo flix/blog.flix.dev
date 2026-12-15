@@ -1,5 +1,5 @@
 +++
-title = "Ten Edicts of Modern Compiler Design"
+title = "Ten Edicts of Compiler Architecture"
 description = "A short list of lessons learned from building the Flix compiler."
 date = 2026-12-15
 authors = ["Magnus Madsen"]
@@ -16,4 +16,4 @@ You shall:
 4. **Atomize.** The language itself must ensure that programs consist of small, independent elements—such as individual functions—that can be processed in isolation.
 5. **Parallelize.** Every phase must start with a call to `parMap` over a small program unit—such as a single function—never an entire source file. Design the language itself to support this granularity. (In Flix, a fully saturated parallel frontend is the difference between 75,000 and 350,000 LOC/sec.)
 6. **Unleash Chaos.** Randomly reorder all program constructs in the CST, where order is immaterial, to flush out order-dependent bugs. If code depends on an ordering, force it to specify or sort.
-7. **Time every commit.** Measure throughput, phase timings, and memory on every commit (see e.g. [perf.flix.dev](https://perf.flix.dev)).
+7. **Time every commit.** Measure throughput, phase timings, and memory on every commit (see --top and [perf.flix.dev](https://perf.flix.dev)).
