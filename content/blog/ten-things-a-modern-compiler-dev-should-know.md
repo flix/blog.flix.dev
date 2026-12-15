@@ -14,3 +14,5 @@ tags = ["compilers", "language-design", "flix"]
 4. **Start every phase with a fine-grained `parMap`.** Every compiler phase should begin with a `parMap` over a small program unit—such as a single function—never an entire source file. Design the language itself to support this granularity. For Flix, a fully saturated parallel frontend is the difference between 75,000 and 350,000 LOC/sec.
 
 5. rigerously track compiler perforamnce, e.g. with something like perf.flix. dev
+
+chaos money.
