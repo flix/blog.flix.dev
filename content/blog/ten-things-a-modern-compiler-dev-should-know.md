@@ -15,4 +15,4 @@ tags = ["compilers", "language-design", "flix"]
 
 5. rigerously track compiler perforamnce, e.g. with something like perf.flix. dev
 
-chaos money.
+6. **Unleash a chaos monkey.** Whenever the order of constructs in the AST is immaterial, randomly reorder them to shake out order-dependent bugs. If code depends on an ordering, force it to specify or sort.
