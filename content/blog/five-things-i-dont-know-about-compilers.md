@@ -32,10 +32,12 @@ As 2026 draws to a close, here are seven questions I have:
    re-running the frontend on the source code. But at the same time, the cached
    data should not be blindly trusted, since it could be corrupted or malicious.
 
-5. **How can I ensure deterministic output?** Specifically, monomorphization and
-   lambda lifting are parallel under dynamic scheduling (we cannot know how many
-   threads there are) and rely on GenSym for fresh names. Hence, two runs may
-   assign different unique names.
+5. **How can I ensure deterministic output?** In Flix, lambda lifting and
+   monomorphization are parallel compiler phases that rely on `GenSym` to create
+   globally fresh names. The scheduling of parallel work is dynamic: it depends
+   on factors such as the number of cores and the estimated work of each task.
+   Consequently, the same construct may receive a different name from one run to
+   the next, so compiling the same program twice may produce different bytecode.
 
 6. **How can I make the tail recursion and termination checkers see through
    `|>`?** For example, a call `xs |> loop(f)` could be tail recursive and
