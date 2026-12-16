@@ -46,7 +46,12 @@ As 2026 draws to a close, here are seven questions I have:
    but arises whenever programmers define similar functions themselves, e.g.
    `<|`, `||>`, `<||`.
 
-7. **How can I support reference identity as equality with correct effect
-   tracking?** For example, can I have a set of structs identified by their
-   reference? What does my `Eq` trait look like? What about its instances? Given
-   that mutable memory is region scoped, are these instances no longer global?
+7. **How can I support equality based on reference identity?** We cannot allow
+   reference equality everywhere, since it would break equational reasoning:
+   two structurally equal values could compare as unequal. Instead, I want to
+   support reference equality for mutable data structures in a region, with a
+   heap effect in that region. The question is how to change the `Eq` trait and
+   its signature (use an
+   [associated effect](https://dl.acm.org/doi/10.1145/3656393)?), and how to
+   define an instance with "identity as equality" that is only in scope within
+   the region.
