@@ -8,10 +8,10 @@ authors = ["Magnus Madsen"]
 tags = ["compilers", "language-design", "flix"]
 +++
 
-Here at the end of 2026 are seven questions I have about Flix:
+As 2026 draws to a close, here are seven questions I have:
 
-1. **Are block comments a
-   [mistake](https://futhark-lang.org/blog/2017-10-10-block-comments-are-a-bad-idea.html)?**
+1. **Are block comments a mistake?**
+   ([Troels Henriksen thinks so](https://futhark-lang.org/blog/2017-10-10-block-comments-are-a-bad-idea.html))
 
 2. **How do I implement a stateful REPL?** I see at least three major
    challenges: (a) the REPL can change declarations (e.g. trait declarations or
