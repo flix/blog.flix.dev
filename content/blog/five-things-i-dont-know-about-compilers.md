@@ -21,10 +21,12 @@ As 2026 draws to a close, here are seven questions I have:
    compiled as such, may suddenly gain an effect, which invalidates the code we
    generated for it.
 
-3. **How should I rank type and trait completions in autocomplete?** For
-   example, when typing `def foo(s: S)`, what completion order should be used
-   for `S`? Does `String` (type), `Set` (type and module), or `SemiGroup` (trait
-   and module) come first? Do I have to resort to frequentist heuristics?
+3. **How should I sort completions in autocomplete?** When a programmer types
+   `def foo(s: S)`, which completions for `S` should come first: `String` (a
+   type), `Set` (a type and its companion module), or `SemiGroup` (a trait and
+   its companion module)? Today, Flix suggests `SemiGroup` first, which is
+   almost never what one wants. Do I have to resort to frequency-based
+   heuristics?
 
 4. **How can I store ASTs/IRs on disk in a format that is quicker to read than
    rerunning the frontend on the source code?** In particular, under the
