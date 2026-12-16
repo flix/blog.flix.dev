@@ -28,9 +28,9 @@ As 2026 draws to a close, here are seven questions I have:
    almost never what one wants. Do I have to resort to frequency-based
    heuristics?
 
-4. **How can I store ASTs/IRs on disk in a format that is quicker to read than
-   rerunning the frontend on the source code?** In particular, under the
-   assumption that the disk format could be corrupted or malicious?
+4. **How can I cache ASTs on disk?** Reading them back must be faster than
+   re-running the frontend on the source code. But at the same time, the cached
+   data should not be blindly trusted, since it could be corrupted or malicious.
 
 5. **How can I ensure deterministic output?** Specifically, monomorphization and
    lambda lifting are parallel under dynamic scheduling (we cannot know how many
