@@ -39,11 +39,12 @@ As 2026 draws to a close, here are seven questions I have:
    Consequently, the same construct may receive a different name from one run to
    the next, so compiling the same program twice may produce different bytecode.
 
-6. **How can I make the tail recursion and termination checkers see through
-   `|>`?** For example, a call `xs |> loop(f)` could be tail recursive and
-   terminating, but is not syntactically so. The problem is not specific to `|>`
-   (which is library defined), but arises whenever programmers define similar
-   functions themselves, e.g. `<|`, `||>`, `<||`, and so on.
+6. **How can I make the tail-recursion and termination checkers see through
+   `|>`?** If the call `xs |> loop(f)` is in tail position, then the function
+   could be tail recursive and terminating, but the checkers cannot identify it
+   as such. The problem is not specific to `|>` (which could be special-cased),
+   but arises whenever programmers define similar functions themselves, e.g.
+   `<|`, `||>`, `<||`.
 
 7. **How can I support reference identity as equality with correct effect
    tracking?** For example, can I have a set of structs identified by their
