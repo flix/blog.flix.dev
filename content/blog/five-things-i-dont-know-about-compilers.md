@@ -13,10 +13,13 @@ As 2026 draws to a close, here are seven questions I have:
 1. **Are block comments a mistake?**
    ([Troels Henriksen thinks so](https://futhark-lang.org/blog/2017-10-10-block-comments-are-a-bad-idea.html))
 
-2. **How do I implement a stateful REPL?** I see at least three major
-   challenges: (a) the REPL can change declarations (e.g. trait declarations or
-   effect declarations) and (b) the REPL has to hold values, including lambdas.
-   How can that be reconciled?
+2. **How can I implement a stateful REPL?** I see two requirements in tension:
+   (A) the REPL must hold let-bound values, including lambdas, and (B) the REPL
+   should let the user change declarations, e.g. traits or effects, on the fly.
+   But changing a declaration may make a held value invalid, e.g. if an enum
+   loses a case. Much worse, a lambda that was previously control-pure, and
+   compiled as such, may suddenly gain an effect, which invalidates the code we
+   generated for it.
 
 3. **How should I rank type and trait completions in autocomplete?** For
    example, when typing `def foo(s: S)`, what completion order should be used
