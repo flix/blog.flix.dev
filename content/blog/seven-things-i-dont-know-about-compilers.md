@@ -1,7 +1,7 @@
 +++
 title = "Seven Things I Don't Know About Compilers"
 description = "Seven open questions from working on Flix, including how to build a stateful REPL, how to sort autocomplete suggestions, and whether block comments are a mistake."
-date = 2026-12-16
+date = 2026-12-20
 authors = ["Magnus Madsen"]
 
 [taxonomies]
