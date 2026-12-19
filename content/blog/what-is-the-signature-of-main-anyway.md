@@ -132,6 +132,8 @@ def main(): Unit \ { Console, Env, Exit } =
 As an added bonus, because `Console`, `Env`, and `Exit` are all effects that can
 be handled, mocking and testing `main` become trivial.
 
-> **We believe `main` has finally found its right form: in an effect-oriented
-> language, `main` can use any effects with default handlers, and arguments and
-> exit codes are just ordinary effects rather than parameters and return values.**
+> **In summary, we believe `main` has finally found its right form: in an
+> effect-oriented language, `main` is a function from `Unit` to `Unit` that can
+> use any effect with a default handler. In particular, command-line arguments
+> and exit codes are just ordinary effects rather than parameters and return
+> values.**
