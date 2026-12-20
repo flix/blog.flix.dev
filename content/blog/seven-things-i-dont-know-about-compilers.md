@@ -8,7 +8,7 @@ authors = ["Magnus Madsen"]
 tags = ["compilers", "language-design", "flix"]
 +++
 
-As 2026 draws to a close, here are seven questions I have:
+As 2026 draws to a close, I have seven questions about compilers:
 
 1. **Are block comments a mistake?**
    ([Troels Henriksen seems to think so](https://futhark-lang.org/blog/2017-10-10-block-comments-are-a-bad-idea.html))
@@ -47,8 +47,8 @@ As 2026 draws to a close, here are seven questions I have:
    but arises whenever programmers define similar functions themselves, e.g.
    `<|`, `||>`, `<||`.
 
-7. **How can I support equality based on reference identity?** We cannot allow
-   reference equality everywhere, since that would break equational reasoning:
+7. **How can I support equality based on reference identity?** Allowing reference
+   equality everywhere would break equational reasoning:
    two structurally equal values could compare as unequal. Instead, I want to
    support reference equality for mutable data structures which live in a
    region, with a heap effect in that region. The question is how to change the
