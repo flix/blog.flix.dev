@@ -52,12 +52,15 @@ To uphold these principles, we follow a rigorous software development process:
   we read them carefully and ask the LLM to adjust them, or to include or drop
   specific aspects, depending on their relevance.
 
-We should also remark that the Flix compiler has historically been written by
-students (at the BSc, MSc, and PhD levels) and by academics. Undoubtedly, LLMs
-now write higher-quality source code than the average BSc student, and even the
-average MSc student. Hence, with the process outlined above, the careful use of
-LLMs is increasing the overall code quality of the compiler.
+Historically, the Flix compiler has been written by academics and students. In
+our opinion, today's LLMs write better code than the average BSc or MSc student.[^1]
+The upshot is that, under careful supervision, new code is generally of higher
+quality.
 
 > **In conclusion, Flix is not AI slop. LLMs may help us write the code, but we
 > design the language, understand its theory, and review the source code.**
 
+[^1]: Interestingly, LLMs are better at understanding and following the
+    architecture and invariants of the Flix compiler than the average BSc student.
+    After all, a BSc student has only four months to learn the compiler, implement
+    a project, and write a thesis.
