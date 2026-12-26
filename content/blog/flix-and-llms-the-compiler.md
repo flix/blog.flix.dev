@@ -22,7 +22,8 @@ are in control and follow a rigorous software development process:
   develop and understand the mathematical theory that underpins the compiler, and
   to ensure that it is correct.
 - We view source code as an asset _and_ a liability. At about 130,000 lines of
-  code, the Flix compiler is reasonably small, and we aim to keep it that way.
+  code, the Flix compiler is reasonably small, and we aim to keep it that way. In
+  fact, we want both the compiler and the standard library to slightly shrink.
 - **We never allow an LLM to _design_.**
 
 Because of these goals, we must ensure that pull requests are small and
