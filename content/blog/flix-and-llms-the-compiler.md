@@ -16,16 +16,16 @@ will discuss the future of programming language design and agentic programming._
 We use LLMs for agentic programming (in 2026, who doesn't?), but we are in
 control and guided by a few principles:
 
-- We manually review every single line of code. We know the codebase and its
-  architecture, and we never merge code that we do not understand.
 - We are programming language researchers: it is literally our responsibility to
   develop and understand the mathematical theory that underpins the compiler, and
   to ensure that it is correct.
+- We never allow an LLM to do programming language design. We design on the
+  whiteboard, and then have LLMs carefully implement our designs.
+- We manually review every single line of code. We know the codebase and its
+  architecture, and we never merge code that we do not understand.
 - We view source code as an asset _and_ a liability. At about 130,000 lines of
   code, the Flix compiler is reasonably small, and we aim to keep it that way. In
   fact, we want both the compiler and the standard library to slightly shrink.
-- We never allow an LLM to do programming language design. We design on the
-  whiteboard, and then have LLMs carefully implement our designs.
 
 To uphold these principles, we follow a rigorous software development process:
 
