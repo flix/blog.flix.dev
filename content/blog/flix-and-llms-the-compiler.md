@@ -29,9 +29,10 @@ control and guided by a few principles:
 
 To uphold these principles, we follow a rigorous software development process:
 
-- For small features and fixes (e.g. five lines plus tests), we let LLMs explore
-  the codebase, suggest a change, and add tests. We can then easily review and
-  merge such PRs.
+- For minor bugs, we let LLMs search for the cause, propose a fix, and add a test.
+  We do the same for minor improvements, such as changes to the API documentation
+  generator or tweaks to the language server. Such PRs are often less than a
+  hundred lines of code and are quick to review.
 - For large features, we always have LLMs write a design document and
   implementation plan, and split the work into multiple PRs that can be reviewed
   and merged by humans. A typical PR might be 100 lines, with some reaching
