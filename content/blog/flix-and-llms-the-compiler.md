@@ -40,12 +40,11 @@ To uphold these principles, we follow a rigorous software development process:
   we instruct the LLM what to do, not the other way around. A large feature (say,
   2,000 changed lines) may require 30-50 PRs, which are merged over a week,
   several weeks, or even months.
-- For very constrained tasks (e.g. making the parser faster), we sometimes ask
-  LLMs to generate ten ideas, and then implement and benchmark all of them. We
-  then review only the top three to five. This has led to PRs that change only 50
-  lines of code but make a significant difference. Using LLMs for this kind of
-  performance engineering is relatively risk-free, because the changes are purely
-  internal (e.g. small refactorings that improve efficiency).
+- For well-scoped tasks, such as performance improvements, we sometimes ask LLMs
+  to implement and benchmark multiple ideas. We then review only the fastest
+  implementations that are small and respect the compiler's abstractions. Even
+  small changes can have a significant impact on performance, and the risk is low,
+  because they do not change the behavior of the compiler.
 
 Historically, the Flix compiler has been written by academics and students. In
 our opinion, today's LLMs write better code than the average BSc or MSc student.[^1]
