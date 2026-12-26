@@ -27,7 +27,7 @@ principles:
   architecture, and we never merge code that we do not understand.
 - We view source code as an asset _and_ a liability. At about 130,000 lines of
   code, the Flix compiler is reasonably small, and we aim to keep it that way. In
-  fact, we want both the compiler and the standard library to slightly shrink.
+  fact, we want to _shrink_ the compiler and standard library.
 
 To uphold these principles, we follow a rigorous software development process:
 
