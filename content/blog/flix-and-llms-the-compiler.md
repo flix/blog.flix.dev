@@ -41,10 +41,8 @@ To uphold these principles, we follow a rigorous software development process:
   require 30-50 PRs, merged over weeks or even months. We ensure that each PR is
   meaningful on its own and passes the full test suite and the community build.
 - For well-scoped tasks, such as performance improvements, we sometimes ask LLMs
-  to implement and benchmark multiple ideas. We then review only the fastest
-  implementations that are small and respect the compiler's abstractions. Even
-  small changes can have a significant impact on performance, and the risk is low,
-  because they do not change the behavior of the compiler.
+  to implement and benchmark multiple ideas. We then review the fastest
+  implementations that are small and respect the compiler's abstractions.
 
 Historically, the Flix compiler has been written by academics and students. In
 our opinion, today's LLMs write better code than the average BSc or MSc student.[^1]
