@@ -32,3 +32,25 @@ What keeps Flix from being AI slop is that:
   lines of code, and the entire project is about 360,000 (including extensive
   tests). We aim to keep it that way.
 
+Because of these goals, we must ensure that pull requests are small and
+reviewable. To that end, we make heavy use of the following workflow:
+
+- For small features and fixes (e.g. five lines plus tests), we let LLMs explore
+  the codebase, suggest a change, and add tests. We can then easily review and
+  merge such PRs.
+- For large features, we always have LLMs write a design document and
+  implementation plan, and split the work into multiple PRs that can be reviewed
+  and merged by humans. A typical PR might be 100 lines, with some reaching
+  200-300, but ideally no more. We always retain a full understanding of the plan:
+  we instruct the LLM what to do, not the other way around. A large feature (say,
+  2,000 changed lines) may require 30-50 PRs, which are merged over a week,
+  several weeks, or even months.
+- For very constrained tasks (e.g. making the parser faster), we sometimes ask
+  LLMs to generate ten ideas, and then implement and benchmark all of them. We
+  then review only the top three to five. This has led to PRs that change only 50
+  lines of code but make a significant difference. Using LLMs for this kind of
+  performance engineering is relatively risk-free, because the changes are purely
+  internal (e.g. small refactorings that improve efficiency).
+- For fun, we sometimes prompt LLMs to implement features. This always results in
+  unusable slop, but it can still be interesting.
+
