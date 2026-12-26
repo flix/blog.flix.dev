@@ -13,8 +13,8 @@ will discuss the future of programming language design and agentic programming._
 
 > **Flix is not, and _will not_ be, AI slop.**
 
-We use LLMs for agentic programming (who doesn't at the end of 2026?), but we
-are in control and follow a rigorous software development process:
+We use LLMs for agentic programming (in 2026, who doesn't?), but we are in
+control and guided by a few principles:
 
 - We manually review every single line of code. We know the codebase and its
   architecture, and we never merge code that we do not understand.
@@ -24,10 +24,10 @@ are in control and follow a rigorous software development process:
 - We view source code as an asset _and_ a liability. At about 130,000 lines of
   code, the Flix compiler is reasonably small, and we aim to keep it that way. In
   fact, we want both the compiler and the standard library to slightly shrink.
-- **We never allow an LLM to _design_.**
+- We never allow an LLM to do programming language design. We design on the
+  whiteboard, and then have LLMs carefully implement our designs.
 
-Because of these goals, we must ensure that pull requests are small and
-reviewable. To that end, we make heavy use of the following workflow:
+To uphold these principles, we follow a rigorous software development process:
 
 - For small features and fixes (e.g. five lines plus tests), we let LLMs explore
   the codebase, suggest a change, and add tests. We can then easily review and
