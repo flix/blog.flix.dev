@@ -13,8 +13,10 @@ will discuss the future of programming language design and agentic programming._
 
 > **Flix is not, and _will not_ be, AI slop.**
 
-We use LLMs for agentic programming (in 2026, who doesn't?), but we are in
-control and guided by a few principles:
+We use LLMs for ~~[automatic
+programming](https://en.wikipedia.org/wiki/Automatic_programming)~~ agentic
+programming (in 2026, who doesn't?), but we are in control and guided by a few
+principles:
 
 - We are programming language researchers: it is literally our responsibility to
   develop and understand the mathematical theory that underpins the compiler, and
