@@ -33,13 +33,11 @@ To uphold these principles, we follow a rigorous software development process:
   We do the same for minor improvements, such as changes to the API documentation
   generator or tweaks to the language server. Such PRs are often less than a
   hundred lines of code and are quick to review.
-- For large features, we always have LLMs write a design document and
-  implementation plan, and split the work into multiple PRs that can be reviewed
-  and merged by humans. A typical PR might be 100 lines, with some reaching
-  200-300, but ideally no more. We always retain a full understanding of the plan:
-  we instruct the LLM what to do, not the other way around. A large feature (say,
-  2,000 changed lines) may require 30-50 PRs, which are merged over a week,
-  several weeks, or even months.
+- For large features, we have LLMs write an implementation plan, which we iterate
+  on until we are happy with it. The plan splits the work into multiple PRs, and
+  we try to keep each one to less than 200 lines of code. A large feature may
+  require 30-50 PRs, merged over weeks or even months. We ensure that each PR is
+  meaningful on its own and passes the full test suite and the community build.
 - For well-scoped tasks, such as performance improvements, we sometimes ask LLMs
   to implement and benchmark multiple ideas. We then review only the fastest
   implementations that are small and respect the compiler's abstractions. Even
