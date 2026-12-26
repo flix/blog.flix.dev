@@ -51,8 +51,6 @@ To uphold these principles, we follow a rigorous software development process:
   high level, how a feature is implemented. While they are entirely LLM-written,
   we read them carefully and ask the LLM to adjust them, or to include or drop
   specific aspects, depending on their relevance.
-- For fun, we sometimes prompt LLMs to implement features. This always results in
-  unusable slop, but it can still be interesting.
 
 We should also remark that the Flix compiler has historically been written by
 students (at the BSc, MSc, and PhD levels) and by academics. Undoubtedly, LLMs
@@ -60,7 +58,6 @@ now write higher-quality source code than the average BSc student, and even the
 average MSc student. Hence, with the process outlined above, the careful use of
 LLMs is increasing the overall code quality of the compiler.
 
-In summary, the Flix programming language and its compiler are not AI slop,
-precisely because humans retain full understanding of, and full control over, the
-language design and implementation.
+> **In conclusion, Flix is not AI slop. LLMs may help us write the code, but we
+> design the language, understand its theory, and review the source code.**
 
