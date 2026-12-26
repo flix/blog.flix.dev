@@ -22,7 +22,7 @@ principles:
   develop and understand the mathematical theory that underpins the compiler, and
   to ensure that it is correct.
 - We never allow an LLM to do programming language design. We design on the
-  whiteboard, and then have LLMs carefully implement our designs.[^1]
+  whiteboard,[^1] and then have LLMs carefully implement our designs.
 - We manually review every single line of code. We know the codebase and its
   architecture, and we never merge code that we do not understand.
 - We view source code as an asset _and_ a liability. At about 130,000 lines of
