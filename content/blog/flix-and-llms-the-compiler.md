@@ -18,9 +18,9 @@ are in control and follow a rigorous software development process:
 
 - We manually review every single line of code. We know the codebase and its
   architecture, and we never merge code that we do not understand.
-- As programming language researchers, we aim to have a full theoretical and
-  conceptual understanding of the meta-theory that underpins the implementation
-  (e.g. type and effect soundness, and type and effect inference).
+- We are programming language researchers: it is literally our responsibility to
+  develop and understand the mathematical theory that underpins the compiler, and
+  to ensure that it is correct.
 - We see source code as a liability. The compiler is currently about 130,000
   lines of code, and the entire project is about 360,000 (including extensive
   tests). We aim to keep it that way.
