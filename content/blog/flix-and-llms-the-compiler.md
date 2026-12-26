@@ -49,7 +49,7 @@ our opinion, today's LLMs write better code than the average BSc or MSc student.
 The upshot is that, under careful supervision, new code is generally of higher
 quality.
 
-Lastly, we have started using LLMs to write concise design documents that
+More recently, we have started using LLMs to write concise design documents that
 describe how a specific feature is implemented (e.g. [Type Inference for the Read
 and Write Heap
 Effects](https://github.com/flix/flix/blob/master/docs/HEAP-EFFECT-INFERENCE.typ)).
@@ -64,7 +64,7 @@ cut anything an expert already knows.[^2]
 > **In conclusion, Flix is not AI slop. LLMs may help us write the code, but we
 > design the language, understand its theory, and review the source code.**
 
-[^1]: Interestingly, LLMs are better at understanding and following the
+[^1]: Interestingly, LLMs are typically better at understanding and following the
     architecture and invariants of the Flix compiler than the average BSc student.
     After all, a BSc student has only four months to learn the compiler, implement
     a project, and write a thesis.
