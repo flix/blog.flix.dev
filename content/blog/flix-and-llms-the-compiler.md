@@ -22,7 +22,7 @@ principles:
   develop and understand the mathematical theory that underpins the compiler, and
   to ensure that it is correct.
 - We never allow an LLM to do programming language design. We design on the
-  whiteboard, and then have LLMs carefully implement our designs.
+  whiteboard, and then have LLMs carefully implement our designs.[^1]
 - We manually review every single line of code. We know the codebase and its
   architecture, and we never merge code that we do not understand.
 - We view source code as an asset _and_ a liability. At about 130,000 lines of
@@ -45,7 +45,7 @@ To uphold these principles, we follow a rigorous software development process:
   implementations that are small and respect the compiler's abstractions.
 
 Historically, the Flix compiler has been written by academics and students. In
-our opinion, today's LLMs write better code than the average BSc or MSc student.[^1]
+our opinion, today's LLMs write better code than the average BSc or MSc student.[^2]
 The upshot is that, under careful supervision, new code is generally of higher
 quality.
 
@@ -59,15 +59,19 @@ because we want diagrams, proper mathematical formulas, and type rules. We could
 always have written such documents ourselves, but our bandwidth was constrained by
 writing research papers. Now, LLMs draft them from the implementation plans and
 the source code. As with our code, we review them carefully, and we aggressively
-cut anything an expert already knows.[^2]
+cut anything an expert already knows.[^3]
 
-> **In conclusion, Flix is not, and _will not_ be, AI slop. LLMs may help us write
-> the code, but we design the language, understand its theory, and review the
+In conclusion:
+
+> **Flix is not, and _will not_ be, AI slop. LLMs may help us write the source
+> code, but we design the language, understand its theory, and review the source
 > code.**
 
-[^1]: Interestingly, LLMs are typically better at understanding and following the
+[^1]: The whiteboard has never once told us that we are absolutely right.
+
+[^2]: Interestingly, LLMs are typically better at understanding and following the
     architecture and invariants of the Flix compiler than the average BSc student.
     After all, a BSc student has only four months to learn the compiler, implement
     a project, and write a thesis.
 
-[^2]: As of 2026, LLMs are incredibly chatty. We cut that right out.
+[^3]: As of 2026, LLMs are incredibly chatty. We cut that right out.
