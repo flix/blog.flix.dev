@@ -25,3 +25,13 @@ pre {
         opacity: 1;
     }
 }
+
+// Zola puts the footnotes straight after the post with nothing in between. Set
+// them apart with a line, spaced like the theme's horizontal rules, and smaller
+// text.
+.footnotes {
+    margin-block-start: 3.5rem;
+    border-block-start: 1px solid var(--divider-color);
+    padding-block-start: 1rem;
+    font-size: 0.85rem;
+}
