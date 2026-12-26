@@ -31,6 +31,7 @@ What keeps Flix from being AI slop is that:
 - We see source code as a liability. The compiler is currently about 130,000
   lines of code, and the entire project is about 360,000 (including extensive
   tests). We aim to keep it that way.
+- **We never allow an LLM to _design_.**
 
 Because of these goals, we must ensure that pull requests are small and
 reviewable. To that end, we make heavy use of the following workflow:
@@ -51,6 +52,22 @@ reviewable. To that end, we make heavy use of the following workflow:
   lines of code but make a significant difference. Using LLMs for this kind of
   performance engineering is relatively risk-free, because the changes are purely
   internal (e.g. small refactorings that improve efficiency).
+- We recently started storing design documents in the repository
+  ([example](https://github.com/flix/flix/blob/master/docs/HEAP-EFFECT-INFERENCE.typ)).
+  These are essentially summaries of an implementation plan that document, at a
+  high level, how a feature is implemented. While they are entirely LLM-written,
+  we read them carefully and ask the LLM to adjust them, or to include or drop
+  specific aspects, depending on their relevance.
 - For fun, we sometimes prompt LLMs to implement features. This always results in
   unusable slop, but it can still be interesting.
+
+We should also remark that the Flix compiler has historically been written by
+students (at the BSc, MSc, and PhD levels) and by academics. Undoubtedly, LLMs
+now write higher-quality source code than the average BSc student, and even the
+average MSc student. Hence, with the process outlined above, the careful use of
+LLMs is increasing the overall code quality of the compiler.
+
+In summary, the Flix programming language and its compiler are not AI slop,
+precisely because humans retain full understanding of, and full control over, the
+language design and implementation.
 
