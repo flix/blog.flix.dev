@@ -13,7 +13,8 @@ will discuss the future of programming language design and agentic programming._
 
 > **Flix is not, and _will not_ be, AI slop.**
 
-While we use LLMs, we stay in control:
+We use LLMs for agentic programming (who doesn't at the end of 2026?), but we
+stay in control and follow a rigorous software development process:
 
 - We manually review every single line of code. We retain a full understanding of
   the codebase and its architecture.
