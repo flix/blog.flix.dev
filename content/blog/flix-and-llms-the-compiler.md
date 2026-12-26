@@ -61,8 +61,9 @@ writing research papers. Now, LLMs draft them from the implementation plans and
 the source code. As with our code, we review them carefully, and we aggressively
 cut anything an expert already knows.[^2]
 
-> **In conclusion, Flix is not AI slop. LLMs may help us write the code, but we
-> design the language, understand its theory, and review the source code.**
+> **In conclusion, Flix is not, and _will not_ be, AI slop. LLMs may help us write
+> the code, but we design the language, understand its theory, and review the
+> code.**
 
 [^1]: Interestingly, LLMs are typically better at understanding and following the
     architecture and invariants of the Flix compiler than the average BSc student.
