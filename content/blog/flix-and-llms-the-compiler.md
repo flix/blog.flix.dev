@@ -8,20 +8,12 @@ authors = ["Magnus Madsen"]
 tags = ["llms", "compilers", "flix"]
 +++
 
-In this blog post, I discuss how we use LLMs to develop the Flix compiler. It is
-the first in a planned two-part series. The second post, _Flix and LLMs: The
-Language_, will discuss the future of programming language design and agentic
-programming.
+_This is the first part of a two-part series on Flix and LLMs. The second part
+will discuss the future of programming language design and agentic programming._
 
-My greatest worry is that someone will write:
+> **Flix is not, and _will not_ be, AI slop.**
 
-> **Flix is a sloppy, vibe-coded programming language.**
-
-This is _not true_. But it is true that we—probably like most software projects
-at the end of 2026—use LLMs and agentic programming to develop the Flix
-compiler.
-
-What keeps Flix from being AI slop is that:
+While we use LLMs, we stay in control:
 
 - We manually review every single line of code. We retain a full understanding of
   the codebase and its architecture.
