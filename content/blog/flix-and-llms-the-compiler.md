@@ -46,17 +46,23 @@ To uphold these principles, we follow a rigorous software development process:
   lines of code but make a significant difference. Using LLMs for this kind of
   performance engineering is relatively risk-free, because the changes are purely
   internal (e.g. small refactorings that improve efficiency).
-- We recently started storing design documents in the repository
-  ([example](https://github.com/flix/flix/blob/master/docs/HEAP-EFFECT-INFERENCE.typ)).
-  These are essentially summaries of an implementation plan that document, at a
-  high level, how a feature is implemented. While they are entirely LLM-written,
-  we read them carefully and ask the LLM to adjust them, or to include or drop
-  specific aspects, depending on their relevance.
 
 Historically, the Flix compiler has been written by academics and students. In
 our opinion, today's LLMs write better code than the average BSc or MSc student.[^1]
 The upshot is that, under careful supervision, new code is generally of higher
 quality.
+
+Lastly, we have started using LLMs to write concise design documents that
+describe how a specific feature is implemented (e.g. [Type Inference for the Read
+and Write Heap
+Effects](https://github.com/flix/flix/blob/master/docs/HEAP-EFFECT-INFERENCE.typ)).
+Each document is three to four pages long and written for experts with intimate
+knowledge of the Flix compiler. We prefer [Typst](https://typst.app/) to Markdown
+because we want diagrams, proper mathematical formulas, and type rules. We could
+always have written such documents ourselves, but our bandwidth was constrained by
+writing research papers. Now, LLMs draft them from the implementation plans and
+the source code. As with our code, we review them carefully, and we aggressively
+cut anything an expert already knows.[^2]
 
 > **In conclusion, Flix is not AI slop. LLMs may help us write the code, but we
 > design the language, understand its theory, and review the source code.**
@@ -65,3 +71,5 @@ quality.
     architecture and invariants of the Flix compiler than the average BSc student.
     After all, a BSc student has only four months to learn the compiler, implement
     a project, and write a thesis.
+
+[^2]: As of 2026, LLMs are incredibly chatty. We cut that right out.
