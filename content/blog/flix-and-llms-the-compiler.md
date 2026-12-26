@@ -1,6 +1,6 @@
 +++
 title = "Flix and LLMs: The Compiler"
-description = ""
+description = "A look at how we use LLMs to develop the Flix compiler without turning it into AI slop."
 date = 2026-12-26
 authors = ["Magnus Madsen"]
 
