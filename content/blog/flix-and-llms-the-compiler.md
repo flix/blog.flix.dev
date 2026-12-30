@@ -13,8 +13,8 @@ will discuss the future of programming language design and agentic programming._
 
 > **Flix is not, and _will not_ be, AI slop.**
 
-We use LLMs for ~~[automatic
-programming](https://en.wikipedia.org/wiki/Automatic_programming)~~ agentic
+We use LLMs for
+~~[automatic](https://en.wikipedia.org/wiki/Automatic_programming)~~ agentic
 programming. In 2026, who doesn't? But we remain in control by following a few
 principles:
 
@@ -45,6 +45,8 @@ To uphold these principles, we follow a rigorous software development process:
 
 The upshot is that the Flix compiler is **_human-understood software_**:
 software where humans take responsibility for its design and implementation.
+Otherwise, we risk ending up like [pilots who no longer understand their own
+aircraft](https://www.vanityfair.com/news/business/2014/10/air-france-flight-447-crash).
 
 Historically, the Flix compiler has been written by academics and students. In
 our opinion, today's LLMs write better code than the average BSc or MSc student.[^2]
