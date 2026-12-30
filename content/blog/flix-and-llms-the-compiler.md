@@ -1,7 +1,7 @@
 +++
 title = "Flix and LLMs: The Compiler"
 description = "A look at how we use LLMs to develop the Flix compiler without turning it into AI slop."
-date = 2026-12-26
+date = 2026-12-30
 authors = ["Magnus Madsen"]
 
 [taxonomies]
@@ -15,8 +15,8 @@ will discuss the future of programming language design and agentic programming._
 
 We use LLMs for ~~[automatic
 programming](https://en.wikipedia.org/wiki/Automatic_programming)~~ agentic
-programming. In 2026, who doesn't? But we stay in control, and we are guided by a
-few principles:
+programming. In 2026, who doesn't? But we remain in control by following a few
+principles:
 
 - We are programming language researchers: it is literally our responsibility to
   develop and understand the mathematical theory that underpins the compiler, and
@@ -26,8 +26,7 @@ few principles:
 - We manually review every single line of code. We know the codebase and its
   architecture, and we never merge code that we do not understand.
 - We view source code as an asset _and_ a liability. At about 130,000 lines of
-  code, the Flix compiler is reasonably small, and we aim to keep it that way. In
-  fact, we plan to slightly _shrink_ the compiler and standard library over time.
+  code, the Flix compiler is reasonably small, and we aim to keep it that way.
 
 To uphold these principles, we follow a rigorous software development process:
 
@@ -44,22 +43,25 @@ To uphold these principles, we follow a rigorous software development process:
   to implement and benchmark multiple ideas. We then review the fastest
   implementations that are small and respect the compiler's abstractions.
 
+The upshot is that the Flix compiler is **_human-understood software_**:
+software where humans take responsibility for its design and implementation.
+
 Historically, the Flix compiler has been written by academics and students. In
 our opinion, today's LLMs write better code than the average BSc or MSc student.[^2]
-The upshot is that, under careful supervision, new code is generally of higher
-quality.
+Consequently, with careful prompting and review, LLM-generated code is often of
+higher quality. However, such prompting and review require an expert background
+in programming language theory.
 
-More recently, we have started using LLMs to write concise design documents that
-describe how a specific feature is implemented (e.g. [Type Inference for the Read
-and Write Heap
-Effects](https://github.com/flix/flix/blob/master/docs/HEAP-EFFECT-INFERENCE.typ)).
-Each document is three to four pages long and written for experts with intimate
-knowledge of the Flix compiler. We prefer [Typst](https://typst.app/) to Markdown
-because we want diagrams, proper mathematical formulas, and type rules. We could
-always have written such documents ourselves, but our bandwidth was constrained by
-writing research papers. Now, LLMs draft them from the implementation plans and
-the source code. As with our code, we review them carefully, and we edit them to
-keep them succinct.[^3]
+Beyond writing code, we have also started using LLMs to draft concise design
+documents that describe how a specific feature is implemented (see e.g. [Type
+Inference for the Read and Write Heap
+Effects](https://github.com/flix/flix/blob/master/docs/HEAP-EFFECT-INFERENCE.typ)).[^3]
+Each document is three to four pages long and written for readers with a
+background in programming language theory and intimate knowledge of the Flix
+compiler. We could write such documents ourselves, but our time is largely spent
+writing research papers. Now, LLMs draft them from our implementation plans and
+source code. We still review them carefully and edit them to keep them
+succinct.[^4]
 
 In conclusion:
 
@@ -73,4 +75,7 @@ In conclusion:
     After all, a BSc student has only four months to learn the compiler, implement
     a project, and write a thesis.
 
-[^3]: As of 2026, LLMs are incredibly chatty. We cut that right out.
+[^3]: We prefer [Typst](https://typst.app/) to Markdown because we want
+    diagrams, mathematical formulas, and type and effect rules.
+
+[^4]: As of 2026, LLMs are incredibly chatty. We cut that right out.
