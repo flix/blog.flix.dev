@@ -13,6 +13,10 @@ taxonomies = [
     {name = "authors", feed = true}
 ]
 
+[markdown]
+# Collect footnotes at the bottom of the page, with links back to the text.
+bottom_footnotes = true
+
 [markdown.highlighting]
 # Emit `z-*` classes rather than inline styles, so the colours live in the
 # `giallo.css` Zola generates into the build output from the theme below and the
