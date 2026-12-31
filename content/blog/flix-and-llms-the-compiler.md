@@ -1,7 +1,7 @@
 +++
 title = "Flix and LLMs: The Compiler"
 description = "A look at how we use LLMs to develop the Flix compiler without turning it into AI slop."
-date = 2026-12-30
+date = 2026-12-31
 authors = ["Magnus Madsen"]
 
 [taxonomies]
